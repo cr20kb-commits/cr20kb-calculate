@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Codex, Git, права, Sites, API, MCP, автоматизация и проверка выпуска.">
 <meta name="theme-color" content="#eef1ee">
-<meta name="cr20kb-edition" content="1.1.0">
-<meta name="cr20kb-verified" content="2026-11-20">
+<meta name="cr20kb-edition" content="1.1.1">
+<meta name="cr20kb-verified" content="2026-12-04">
 <link rel="canonical" href="https://cr20kb.com/utilities/chatgpt-handbook/pro.html">
 <title>ChatGPT в деле · Профи | CR20KB</title>
 <style>:root{--accent:#81552b}
@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);padding:14px 0}
 <g fill="#fff4e4"><circle cx="482" cy="92" r="2"/><circle cx="491" cy="92" r="2"/><circle cx="500" cy="92" r="2"/></g>
 </svg><figcaption>Диалог, готовый результат и разработка. Выбирай способ работы по задаче.</figcaption></figure>
 
-<p class="meta">Текст и примеры — ChatGPT для CR20KB<br>Версия 1.1.0 · Источники сверены 20 ноября 2026</p>
+<p class="meta">Текст и примеры — ChatGPT для CR20KB<br>Версия 1.1.1 · Источники сверены 4 декабря 2026</p>
 <nav class="toc" aria-label="Оглавление"><strong>Оглавление</strong><ol><li><a href="#architecture">Архитектура работы и границы доступа</a></li><li><a href="#brief">Техническое задание и критерии приёмки</a></li><li><a href="#knowledge">Контекст, знания и правила проекта</a></li><li><a href="#research">Исследование с проверяемой цепочкой</a></li><li><a href="#analysis">Данные, расчёты и контроль происхождения</a></li><li><a href="#artifacts">Артефакты и контроль публикации</a></li><li><a href="#codex">Код и Git от диагностики до PR</a></li><li><a href="#sites">Сайты, интерактивные инструменты и выпуск</a></li><li><a href="#tools">Действия в приложениях и браузере</a></li><li><a href="#skills">Повторяемые процессы, Skills и MCP</a></li><li><a href="#automation">Автоматизация и длительная работа</a></li><li><a href="#api">API, когда результат нужен в программе</a></li><li><a href="#evaluation">Проверка агента, модели и рабочего процесса</a></li><li><a href="#security">Безопасность данных и эксплуатация в команде</a></li><li><a href="#release">Чек-лист технического выпуска</a></li></ol></nav>
 </header>
 <section class="chapter" id="architecture">
@@ -349,6 +349,13 @@ CR20KB по изображениям</a>.</p>
 href="https://learn.chatgpt.com/docs/cloud">Codex Cloud</a> · <a
 href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Правила
 проекта</a>.</p>
+<p>В Codex Cloud доступный Browser Use или Computer Use работает на
+облачном компьютере и не требует установки Playwright. Повторяемые
+headless-тесты Playwright — отдельный способ проверки, которому нужны
+браузерные бинарники и зависимости. Наличие одного способа не доказывает
+доступность другого. <a
+href="https://learn.chatgpt.com/docs/browser">Проверка веб-приложений в
+облаке</a>.</p>
 </section>
 <section class="chapter" id="sites">
 <h2>Сайты, интерактивные инструменты и выпуск</h2>
@@ -356,7 +363,11 @@ href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Правил
 сервера или прототипа с локальными данными. Хостинг и приложение с
 аккаунтами добавляют требования к доступу, данным и выпуску. Sites, если
 доступен, предоставляет свой цикл создания и публикации. Для своего
-хостинга используй штатный деплой проекта.</p>
+хостинга используй штатный деплой проекта. Перед публикацией через Sites
+сверь <a
+href="https://learn.chatgpt.com/docs/sites/usage-and-cost">расходы и
+лимиты хостинга</a>; создание сайта и его последующая работа учитываются
+отдельно.</p>
 <div class="snippet"><pre class="text"><code>Собери автономную страницу сравнения вариантов из приложенных данных.
 Проверь 360 и 1280 пикселей, клавиатуру, пустой ввод и ошибочные числа.
 Проверь файл без сети. Для сайта используй отдельную ветку и штатный деплой.
