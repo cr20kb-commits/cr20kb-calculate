@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Инженерные исходники, локальные правки, приёмка и приложение по API.">
 <meta name="theme-color" content="#eef1ee">
-<meta name="cr20kb-edition" content="1.1.0">
-<meta name="cr20kb-verified" content="2026-11-20">
+<meta name="cr20kb-edition" content="1.2.0">
+<meta name="cr20kb-verified" content="2026-12-04">
 <link rel="canonical" href="https://cr20kb.com/utilities/chatgpt-images/pro.html">
 <title>Картинки с ChatGPT · Профи | CR20KB</title>
 <style>:root{--accent:#81552b}
@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--line);padding:14px 0}
 <g fill="#d6e6e0"><circle cx="350" cy="61" r="3"/><circle cx="378" cy="104" r="3"/><circle cx="531" cy="49" r="3"/><circle cx="584" cy="67" r="3"/><circle cx="566" cy="107" r="3"/><circle cx="613" cy="39" r="3"/></g>
 </svg><figcaption>Учебный макет обложки. Компоновка проверяется отдельно от формы изделия.</figcaption></figure>
 
-<p class="meta">Текст и примеры — ChatGPT для CR20KB<br>Версия 1.1.0 · Источники сверены 20 ноября 2026</p>
+<p class="meta">Текст и примеры — ChatGPT для CR20KB<br>Версия 1.2.0 · Источники сверены 4 декабря 2026</p>
 <nav class="toc" aria-label="Оглавление"><strong>Оглавление</strong><ol><li><a href="#brief">Техническое задание и условия приёмки</a></li><li><a href="#cad">Генерация вокруг инженерного исходника</a></li><li><a href="#edit">Протокол локальной правки</a></li><li><a href="#production">Текст, цвета и выпуск материалов</a></li><li><a href="#evaluation">Серия изображений и сравнение версий</a></li><li><a href="#api">Приложение. Когда нужен API</a></li></ol></nav>
 </header>
 <section class="chapter" id="brief">
@@ -186,11 +186,11 @@ footer{border-top:1px solid var(--line);padding:14px 0}
 ореолы, резкость и тени.</li>
 </ol>
 <div class="snippet"><pre class="text"><code>На выбранном кадре измени только заднюю стену справа от кронштейна. Сделай её матовой графитовой. Сохрани сам кронштейн, два отверстия, гиб, тень под деталью и весь передний план. Оставь кадрирование прежним.</code></pre></div>
-<p>Выделение в ChatGPT помогает показать область, но правка может
-распространиться за её границы. Для точного монтажа вычисляй разницу за
-пределами защищённой области на PNG одинаковых размеров. При допуске на
-перерисовку проверяй признаки по приёмке. <a
-href="https://help.openai.com/ru-ru/articles/11084440-images-in-chatgpt">Редактор
+<p>Comment в актуальном редакторе ChatGPT указывает место правки;
+изменения могут выйти за его пределы. Для точного монтажа вычисляй
+разницу за пределами защищённой области на PNG одинаковых размеров. При
+допуске на перерисовку проверяй признаки по приёмке. <a
+href="https://help.openai.com/en/articles/11084440-images-in-chatgpt">Редактор
 ChatGPT</a> · <a
 href="https://developers.openai.com/api/docs/guides/image-prompting">Приёмы
 редактирования OpenAI</a>.</p>
@@ -368,7 +368,13 @@ Image API принимает <code>markup</code>: прозрачный PNG то�
 <code>output_format="svg"</code> и <code>n=1</code>. Правки не
 возвращают SVG. Не передавай потоковую выдачу, промежуточные изображения
 и сжатие. Декодируй <code>data[0].b64_json</code> и сохрани XML как
-<code>.svg</code>.</p>
+<code>.svg</code>. Если проекту включён выбор SVG-автора, передай
+<code>svg.model</code>; необязательный <code>svg.reasoning.effort</code>
+задаёт рассуждение автора отдельно от <code>complexity</code>
+изображения. Без доступа к выбору автора объект <code>svg</code> не
+передавай. <a
+href="https://developers.openai.com/api/reference/resources/images/methods/generate">Справочник
+генераций</a>.</p>
 <p>GIF доступен в генерациях и правках Image API. Для
 <code>output_format="gif"</code> используй <code>frame_count</code> от 2
 до 16 и <code>frame_duration_ms</code> от 20 до 2000 мс с округлением до
