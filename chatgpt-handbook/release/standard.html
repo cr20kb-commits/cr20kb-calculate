@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Исследования, документы, таблицы, медиа, подключённые приложения и приёмка результата.">
 <meta name="theme-color" content="#eef1ee">
-<meta name="cr20kb-edition" content="1.1.1">
-<meta name="cr20kb-verified" content="2026-12-04">
+<meta name="cr20kb-edition" content="1.2.0">
+<meta name="cr20kb-verified" content="2026-12-18">
 <link rel="canonical" href="https://cr20kb.com/utilities/chatgpt-handbook/standard.html">
 <title>ChatGPT в деле · Стандарт | CR20KB</title>
 <style>:root{--accent:#225c83}
@@ -96,18 +96,17 @@ footer{border-top:1px solid var(--line);padding:14px 0}
 <g fill="#fff4e4"><circle cx="482" cy="92" r="2"/><circle cx="491" cy="92" r="2"/><circle cx="500" cy="92" r="2"/></g>
 </svg><figcaption>Диалог, готовый результат и разработка. Выбирай способ работы по задаче.</figcaption></figure>
 
-<p class="meta">Текст и примеры — ChatGPT для CR20KB<br>Версия 1.1.1 · Источники сверены 4 декабря 2026</p>
-<nav class="toc" aria-label="Оглавление"><strong>Оглавление</strong><ol><li><a href="#routes">Выбери режим по результату</a></li><li><a href="#brief">Ставь задачу, которую можно принять</a></li><li><a href="#research">Быстрый поиск и глубокое исследование</a></li><li><a href="#text">Тексты, обучение и язык</a></li><li><a href="#files">PDF, Word, презентации и снимки</a></li><li><a href="#data">Таблицы и расчёты с проверкой</a></li><li><a href="#media">Изображения, схемы и мультимедиа</a></li><li><a href="#context">Проекты, память, инструкции и GPTs</a></li><li><a href="#actions">Подключённые приложения, браузер и права</a></li><li><a href="#schedule">Напоминания и периодическая работа</a></li><li><a href="#build">От замысла до сайта, кода и проверяемого выпуска</a></li><li><a href="#team">Совместная работа, файлы и права</a></li><li><a href="#check">Сквозной пример и диагностика</a></li></ol></nav>
+<p class="meta">Текст и примеры — ChatGPT для CR20KB<br>Версия 1.2.0 · Источники сверены 18 декабря 2026</p>
+<nav class="toc" aria-label="Оглавление"><strong>Оглавление</strong><ol><li><a href="#routes">Выбери режим по результату</a></li><li><a href="#brief">Ставь задачу, которую можно принять</a></li><li><a href="#research">Быстрый поиск и глубокое исследование</a></li><li><a href="#text">Тексты, обучение и язык</a></li><li><a href="#files">PDF, Word, презентации и снимки</a></li><li><a href="#data">Таблицы и расчёты с проверкой</a></li><li><a href="#media">Изображения, схемы и мультимедиа</a></li><li><a href="#context">Проекты, память, инструкции и плагины</a></li><li><a href="#actions">Подключённые приложения, браузер и права</a></li><li><a href="#schedule">Напоминания и периодическая работа</a></li><li><a href="#build">От замысла до сайта, кода и проверяемого выпуска</a></li><li><a href="#team">Совместная работа, файлы и права</a></li><li><a href="#check">Сквозной пример и диагностика</a></li></ol></nav>
 </header>
 <section class="chapter" id="routes">
 <h2>Выбери режим по результату</h2>
-<p>Прежде чем писать длинное задание, реши, что должно оказаться у тебя
-в руках. Для ответа, обсуждения и быстрых поправок удобен чат. Для
-готового документа, анализа нескольких файлов и действий в подключённых
-сервисах используй Work, если доступен. Для изменений в репозитории,
-исполнения команд и проверки кода бери Codex. Некоторые функции
-пересекаются. Доступность зависит от аккаунта, клиента, региона и
-рабочего пространства.</p>
+<p>Определи, что должно оказаться у тебя в руках. В обновлённом ChatGPT
+можно начать с обсуждения и поручить собрать готовый документ или
+проанализировать файлы в том же разговоре. Выбор глубины рассуждения
+находится у поля ввода, если он доступен. Для работы с репозиторием,
+командами и diff выбирай Codex. Доступность инструментов зависит от
+аккаунта, клиента, региона и рабочего пространства.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -151,8 +150,11 @@ footer{border-top:1px solid var(--line);padding:14px 0}
 </table>
 <p>Перед запуском можно назвать бюджет времени, границу работы и
 контрольную точку. В ответе про выполненную операцию ищи её фактический
-результат. <a href="https://learn.chatgpt.com/docs/use-chatgpt">Выбор
-Chat, Work и Codex</a>.</p>
+результат. <a
+href="https://learn.chatgpt.com/docs/get-started-with-chatgpt">Выбор
+способа работы</a> · <a
+href="https://learn.chatgpt.com/docs/whats-new/chat-and-work">Объединение
+Chat и Work</a>.</p>
 </section>
 <section class="chapter" id="brief">
 <h2>Ставь задачу, которую можно принять</h2>
@@ -224,7 +226,8 @@ href="https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"
 формат страницы и проверь печать. Для слайдов укажи аудиторию,
 длительность выступления, пропорции и что должны показать схемы. Открой
 результат в целевом приложении и проверь две трудные страницы или
-слайда. <a href="https://learn.chatgpt.com/docs/use-chatgpt">Что можно
+слайда. <a
+href="https://learn.chatgpt.com/docs/get-started-with-chatgpt">Что можно
 делать с файлами</a>.</p>
 </section>
 <section class="chapter" id="data">
@@ -261,7 +264,7 @@ href="https://cr20kb.com/utilities/chatgpt-images/">Книга CR20KB по
 изображениям</a>.</p>
 </section>
 <section class="chapter" id="context">
-<h2>Проекты, память, инструкции и GPTs</h2>
+<h2>Проекты, память, инструкции и плагины</h2>
 <p>У проекта есть свой рабочий контекст. Держи рядом исходники, текущий
 план и правила. Память, когда включена, помогает учитывать предпочтения
 в разговоре. Для критичного ограничения лучше хранить текст в проекте
@@ -288,9 +291,9 @@ href="https://cr20kb.com/utilities/chatgpt-images/">Книга CR20KB по
 <td>Обычный язык ответа или предпочтительный уровень деталей</td>
 </tr>
 <tr class="odd">
-<td>GPT</td>
-<td>Специализированный помощник с отдельными правилами и материалами,
-если функция доступна</td>
+<td>Плагин</td>
+<td>Повторяемый способ работы с инструкциями, материалами и доступными
+инструментами</td>
 </tr>
 <tr class="even">
 <td>Временный чат</td>
@@ -305,11 +308,13 @@ href="https://cr20kb.com/utilities/chatgpt-images/">Книга CR20KB по
 Сохранённый временный чат становится обычным. <a
 href="https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt">Правила
 временного чата</a>.</p>
-<p>Создание новых GPT в личных аккаунтах закрыто. OpenAI переводит эти
-сценарии в плагины; существующие GPT зависят от срока перехода и прав.
-Перед развитием собственного помощника проверь уведомление аккаунта. <a
-href="https://help.openai.com/en/articles/8554397-creating-and-editing-gpts">Статус
-GPT</a>.</p>
+<p>11 декабря завершился стандартный срок работы пользовательских GPT.
+Старые разговоры остаются в истории. Для повторяемого процесса проверь
+доступность плагина, а для общих инструкций и материалов по одной теме
+подойдёт проект. Исключения зависят от уведомления рабочего
+пространства. <a
+href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">Переход
+с GPT</a>.</p>
 <p>Для рабочих данных настрой подходящий доступ к проекту. Перед
 загрузкой клиентских документов проверь, что это разрешено, и приложи
 минимальный набор. Настройки памяти, обучения моделей и хранения
@@ -320,7 +325,7 @@ href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Памят�
 · <a
 href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">Управление
 данными</a> · <a
-href="https://help.openai.com/en/articles/8554397-creating-and-editing-gpts">Создание
+href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">Создание
 GPT</a>.</p>
 </section>
 <section class="chapter" id="actions">
@@ -376,8 +381,8 @@ href="https://learn.chatgpt.com/docs/automations">Задачи по
 деплоя и условие приёмки. Для проекта с данными клиентов сначала
 определи аудиторию. <a
 href="https://learn.chatgpt.com/docs/sites">Создание сайтов</a> · <a
-href="https://learn.chatgpt.com/docs/use-chatgpt">Что доступно в Work и
-Codex</a>.</p>
+href="https://learn.chatgpt.com/docs/get-started-with-chatgpt">Что
+доступно в ChatGPT и Codex</a>.</p>
 </section>
 <section class="chapter" id="team">
 <h2>Совместная работа, файлы и права</h2>
@@ -449,9 +454,10 @@ href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">Уп
 <p>Ссылки в главах ведут к официальной документации OpenAI. <a
 href="https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview">Обзор
 возможностей</a> · <a
-href="https://learn.chatgpt.com/docs/use-chatgpt">Интерфейсы ChatGPT</a>
-· <a href="https://learn.chatgpt.com/docs/features">Функции
-Work</a>.</p>
+href="https://learn.chatgpt.com/docs/get-started-with-chatgpt">Интерфейсы
+ChatGPT</a> · <a
+href="https://learn.chatgpt.com/docs/features">Возможности
+ChatGPT</a>.</p>
 </section>
 </section>
 

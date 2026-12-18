@@ -5,9 +5,9 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "release"
-VERSION = "1.1.1"
-DATE = "2026-12-04"
-DISPLAY_DATE = "4 декабря 2026"
+VERSION = "1.2.0"
+DATE = "2026-12-18"
+DISPLAY_DATE = "18 декабря 2026"
 GITHUB = "https://github.com/cr20kb-commits/cr20kb-calculate/tree/main/chatgpt-handbook"
 PUBLIC = "https://cr20kb.com/utilities/chatgpt-handbook/"
 EDITIONS = {
@@ -168,7 +168,7 @@ def landing():
 <div class="actions"><a class="button" href="./{key}.html" aria-label="Читать редакцию {name}">Читать</a>
 <a class="button secondary" href="./CR20KB_ChatGPT_Handbook_{key}.pdf" aria-label="Скачать PDF редакции {name}">PDF</a></div>
 </section>''')
-    return document("ChatGPT в деле | CR20KB", "Три самостоятельные книги о работе с ChatGPT, Work и Codex.", "#317659", PUBLIC, f'''
+    return document("ChatGPT в деле | CR20KB", "Три самостоятельные книги о работе с ChatGPT и Codex.", "#317659", PUBLIC, f'''
 <nav class="top" aria-label="Навигация CR20KB"><a href="https://cr20kb.com/utilities/">← Полезности CR20KB</a><a href="{GITHUB}">Исходники на GitHub ↗</a></nav>
 <header class="cover">
 <p class="kicker">CR20KB · Руководство по эксплуатации</p>
