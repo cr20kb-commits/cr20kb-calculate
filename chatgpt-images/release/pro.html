@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Инженерные исходники, локальные правки, приёмка и приложение по API.">
 <meta name="theme-color" content="#eef1ee">
-<meta name="cr20kb-edition" content="1.2.0">
-<meta name="cr20kb-verified" content="2026-12-04">
+<meta name="cr20kb-edition" content="1.2.1">
+<meta name="cr20kb-verified" content="2026-12-18">
 <link rel="canonical" href="https://cr20kb.com/utilities/chatgpt-images/pro.html">
 <title>Картинки с ChatGPT · Профи | CR20KB</title>
 <style>:root{--accent:#81552b}
@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--line);padding:14px 0}
 <g fill="#d6e6e0"><circle cx="350" cy="61" r="3"/><circle cx="378" cy="104" r="3"/><circle cx="531" cy="49" r="3"/><circle cx="584" cy="67" r="3"/><circle cx="566" cy="107" r="3"/><circle cx="613" cy="39" r="3"/></g>
 </svg><figcaption>Учебный макет обложки. Компоновка проверяется отдельно от формы изделия.</figcaption></figure>
 
-<p class="meta">Текст и примеры — ChatGPT для CR20KB<br>Версия 1.2.0 · Источники сверены 4 декабря 2026</p>
+<p class="meta">Текст и примеры — ChatGPT для CR20KB<br>Версия 1.2.1 · Источники сверены 18 декабря 2026</p>
 <nav class="toc" aria-label="Оглавление"><strong>Оглавление</strong><ol><li><a href="#brief">Техническое задание и условия приёмки</a></li><li><a href="#cad">Генерация вокруг инженерного исходника</a></li><li><a href="#edit">Протокол локальной правки</a></li><li><a href="#production">Текст, цвета и выпуск материалов</a></li><li><a href="#evaluation">Серия изображений и сравнение версий</a></li><li><a href="#api">Приложение. Когда нужен API</a></li></ol></nav>
 </header>
 <section class="chapter" id="brief">
@@ -340,13 +340,13 @@ GPT Image</a>.</p>
 </tr>
 <tr class="odd">
 <td><code>size</code></td>
-<td><code>auto</code> или поддерживаемый размер; произвольные стороны
-кратны 16, пропорции от 1:3 до 3:1</td>
+<td><code>auto</code> или поддерживаемый размер; для статического растра
+см. ограничения ниже</td>
 </tr>
 <tr class="even">
 <td><code>background</code></td>
-<td><code>auto</code>, <code>opaque</code>,
-<code>transparent</code></td>
+<td><code>auto</code>, <code>opaque</code>, <code>transparent</code>.
+Для прозрачного растра выбери PNG или WebP</td>
 </tr>
 <tr class="odd">
 <td><code>output_format</code></td>
@@ -359,6 +359,11 @@ GPT Image</a>.</p>
 </tr>
 </tbody>
 </table>
+<p>Для собственного размера статического растра стороны кратны 16 и не
+превышают 3840 пикселей. Пропорции от 1:3 до 3:1, площадь от 655 360 до
+8 294 400 пикселей. <a
+href="https://developers.openai.com/api/reference/resources/images/methods/generate">Справочник
+генераций</a>.</p>
 <p>При редактировании 2.6 не передавай <code>input_fidelity</code>;
 <code>reasoning.summary</code> не поддерживается. Для разметки области
 Image API принимает <code>markup</code>: прозрачный PNG того же размера,
@@ -375,32 +380,24 @@ Image API принимает <code>markup</code>: прозрачный PNG то�
 передавай. <a
 href="https://developers.openai.com/api/reference/resources/images/methods/generate">Справочник
 генераций</a>.</p>
-<p>GIF доступен в генерациях и правках Image API. Для
-<code>output_format="gif"</code> используй <code>frame_count</code> от 2
-до 16 и <code>frame_duration_ms</code> от 20 до 2000 мс с округлением до
-10 мс. Размер относится к одному кадру; учитывай общий пиксельный
-бюджет. Для GIF требуется доступ к preview выбранной модели. Потоковая
-выдача, промежуточные кадры, маски и <code>output_compression</code> не
-поддерживаются. Декодированный <code>b64_json</code> сохрани как
-<code>.gif</code>. <a
-href="https://developers.openai.com/api/docs/guides/image-generation">Форматы
-и ограничения API</a>.</p>
-<p>Гайд указывает 20–2000 мс на кадр, а справочник эндпоинта описывает
-более широкий предел кодируемой задержки. Для переносимого примера
-придерживайся диапазона гайда и проверяй ответ сервера. <a
-href="https://developers.openai.com/api/reference/resources/images/methods/generate">Справочник
-генераций</a>.</p>
-<p>Общий гайд местами ещё использует 2.5 в вводном тексте и примерах.
-Для 2.6 сверяй раздел поколения и <a
-href="https://developers.openai.com/api/docs/guides/image-prompting">руководство
-по параметрам</a>. JSON выше проверен по документации; платный вызов в
-рамках сверки не выполнялся. В ChatGPT используй команды обычным языком,
-без переноса API-полей в интерфейс.</p>
-<p>В рабочем контуре передавай ключ через окружение на сервере. В
-журнале храни ID модели, параметры, версию промпта и итог проверки. Не
-записывай ключ и клиентские вложения в общий лог. Обрабатывай временные
-ошибки ограниченным числом повторов. Ошибки доступа и параметров
-разбирай по ответу API до следующего вызова.</p>
+<p>Для GIF в Image API нужен доступ к preview модели. В генерациях и
+правках передай <code>output_format="gif"</code>. Гайд описывает 2–16
+кадров и 20–2000 мс на кадр с округлением до 10 мс. Придерживайся
+диапазона гайда, хотя справочник указывает более широкий предел
+задержки. Размер относится к кадру и учитывается в общем пиксельном
+бюджете. Отключи потоковую выдачу, промежуточные изображения, маски и
+сжатие. Декодируй <code>b64_json</code> в файл GIF. <a
+href="https://developers.openai.com/api/docs/guides/image-generation">Гайд</a>
+· <a
+href="https://developers.openai.com/api/reference/resources/images/methods/generate">Справочник</a>.</p>
+<p>Общий гайд ещё использует 2.5 во вводном тексте. Для 2.6 сверяй <a
+href="https://developers.openai.com/api/docs/guides/image-prompting">справочник
+параметров</a>. JSON выше проверен по документации без платного
+вызова.</p>
+<p>Храни ключ на сервере и не записывай его или вложения в лог. Фиксируй
+промпт, параметры, запрошенный ID и <code>model</code> из ответа, если
+поле присутствует. API может вернуть снимок с датой вместо алиаса.
+Ограничь повторы временных ошибок.</p>
 </section>
 <section id="источники" class="level3">
 <h3>Источники</h3>
