@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Codex, Git, права, Sites, API, MCP, автоматизация и проверка выпуска.">
 <meta name="theme-color" content="#eef1ee">
-<meta name="cr20kb-edition" content="1.2.0">
-<meta name="cr20kb-verified" content="2026-12-18">
+<meta name="cr20kb-edition" content="1.2.1">
+<meta name="cr20kb-verified" content="2027-01-01">
 <link rel="canonical" href="https://cr20kb.com/utilities/chatgpt-handbook/pro.html">
 <title>ChatGPT в деле · Профи | CR20KB</title>
 <style>:root{--accent:#81552b}
@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);padding:14px 0}
 <g fill="#fff4e4"><circle cx="482" cy="92" r="2"/><circle cx="491" cy="92" r="2"/><circle cx="500" cy="92" r="2"/></g>
 </svg><figcaption>Диалог, готовый результат и разработка. Выбирай способ работы по задаче.</figcaption></figure>
 
-<p class="meta">Текст и примеры — ChatGPT для CR20KB<br>Версия 1.2.0 · Источники сверены 18 декабря 2026</p>
+<p class="meta">Текст и примеры — ChatGPT для CR20KB<br>Версия 1.2.1 · Источники сверены 1 января 2027</p>
 <nav class="toc" aria-label="Оглавление"><strong>Оглавление</strong><ol><li><a href="#architecture">Архитектура работы и границы доступа</a></li><li><a href="#brief">Техническое задание и критерии приёмки</a></li><li><a href="#knowledge">Контекст, знания и правила проекта</a></li><li><a href="#research">Исследование с проверяемой цепочкой</a></li><li><a href="#analysis">Данные, расчёты и контроль происхождения</a></li><li><a href="#artifacts">Артефакты и контроль публикации</a></li><li><a href="#codex">Код и Git от диагностики до PR</a></li><li><a href="#sites">Сайты, интерактивные инструменты и выпуск</a></li><li><a href="#tools">Действия в приложениях и браузере</a></li><li><a href="#skills">Повторяемые процессы, Skills и MCP</a></li><li><a href="#automation">Автоматизация и длительная работа</a></li><li><a href="#api">API, когда результат нужен в программе</a></li><li><a href="#evaluation">Проверка агента, модели и рабочего процесса</a></li><li><a href="#security">Безопасность данных и эксплуатация в команде</a></li><li><a href="#release">Чек-лист технического выпуска</a></li></ol></nav>
 </header>
 <section class="chapter" id="architecture">
@@ -403,7 +403,13 @@ href="https://learn.chatgpt.com/docs/sites">Sites</a>.</p>
 текущее состояние, выполни разрешённую операцию, прочитай результат. Для
 повторов учитывай риск дубля. Для браузера различай локальный и облачный
 сеанс, проверь разрешение на сайт и фактический аккаунт. Используй
-данные, которые нужны операции. <a
+данные, которые нужны операции. Вход на сайты в облачном браузере
+доступен на вебе и мобильных устройствах для Plus, Pro и Business, с
+учётом развёртывания; Enterprise и Edu не поддерживаются. Если доступен
+1Password, подключи его в Settings → Passwords, затем проверь адрес
+сайта и подтверди вход в приложении 1Password. Нужны актуальное
+приложение и поддерживаемый личный или семейный аккаунт. Пароль при
+таком входе не передаётся модели. <a
 href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt">Подключённые
 приложения</a> · <a
 href="https://learn.chatgpt.com/docs/browser">Браузер</a> · <a

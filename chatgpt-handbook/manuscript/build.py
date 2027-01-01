@@ -5,9 +5,9 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "release"
-VERSION = "1.2.0"
-DATE = "2026-12-18"
-DISPLAY_DATE = "18 декабря 2026"
+VERSION = "1.2.1"
+DATE = "2027-01-01"
+DISPLAY_DATE = "1 января 2027"
 GITHUB = "https://github.com/cr20kb-commits/cr20kb-calculate/tree/main/chatgpt-handbook"
 PUBLIC = "https://cr20kb.com/utilities/chatgpt-handbook/"
 EDITIONS = {
